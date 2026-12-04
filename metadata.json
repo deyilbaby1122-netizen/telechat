@@ -1,0 +1,8 @@
+{
+  "name": "TeleChat — Your Intelligent AI Assistant",
+  "description": "Chat with AI, build complete websites, generate production code, and analyze documents on web, iOS, and Android with TeleChat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
