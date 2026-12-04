@@ -18,9 +18,15 @@ export function Footer() {
             <a
               href="/"
               onClick={(e) => linkClick(e, '/')}
-              className="inline-block text-xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50"
+              className="inline-flex items-center gap-2.5 text-xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50"
             >
-              TeleChat
+              <img
+                src="/src/assets/images/telechat_app_icon_1796416518389.jpg"
+                alt="TeleChat app icon"
+                referrerPolicy="no-referrer"
+                className="h-7 w-7 rounded-lg border border-zinc-200 bg-white object-cover dark:border-zinc-800"
+              />
+              <span>TeleChat</span>
             </a>
             <p className="max-w-sm text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
               An intelligent AI assistant website for fast conversations,

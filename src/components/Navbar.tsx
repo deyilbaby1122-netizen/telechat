@@ -23,13 +23,19 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-zinc-200 bg-zinc-50/90 backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-950/90">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Single-element Brand Wordmark */}
+        {/* Zone 1: Brand Icon + Wordmark */}
         <a
           href="/"
           onClick={(e) => handleNav(e, '/')}
-          className="text-xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+          className="inline-flex items-center gap-2.5 text-xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
         >
-          TeleChat
+          <img
+            src="/src/assets/images/telechat_app_icon_1796416518389.jpg"
+            alt="TeleChat app icon"
+            referrerPolicy="no-referrer"
+            className="h-7 w-7 rounded-lg border border-zinc-200 bg-white object-cover dark:border-zinc-800"
+          />
+          <span>TeleChat</span>
         </a>
 
         {/* Zone 2: 5 single-line text navigation links */}

@@ -1012,12 +1012,13 @@ export function WorkspacePage() {
                             </div>
                           ) : (
                             <div className="flex items-start gap-3.5">
-                              <div
+                              <img
+                                src="/src/assets/images/telechat_app_icon_1796416518389.jpg"
+                                alt=""
                                 aria-hidden="true"
-                                className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-white text-xs font-bold text-zinc-900 dark:border-white/15 dark:bg-[#212121] dark:text-white"
-                              >
-                                T
-                              </div>
+                                referrerPolicy="no-referrer"
+                                className="mt-0.5 h-7 w-7 shrink-0 rounded-full border border-zinc-200 bg-white object-cover dark:border-white/15"
+                              />
 
                               <div className="min-w-0 flex-1 space-y-1.5 text-[15px] leading-7 text-zinc-900 dark:text-[#ececec]">
                                 {msg.content ? (

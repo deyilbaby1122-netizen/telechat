@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="telechatGrad" x1="16" y1="32" x2="112" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2A80F1" />
+      <stop offset="100%" stop-color="#00C6FF" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="#FFFFFF" />
+  <path
+    d="M24 30 H76 C97 30 108 42 108 60 C108 74 100 84 89 88 L96 101 L79 90 H66 V75 H76 C86 75 93 69 93 60 C93 50 86 44 75 44 H62 V98 H46 V44 H24 Z"
+    fill="url(#telechatGrad)"
+  />
+</svg>
