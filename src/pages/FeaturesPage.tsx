@@ -8,7 +8,6 @@ import {
 } from 'lucide-react';
 import {useApp} from '../context/AppContext';
 import {usePageSeo} from '../lib/seo';
-import {MobileAppSimulator} from '../components/MobileAppSimulator';
 import type {ChatMode} from '../types/telechat';
 
 const CAPABILITY_DEEP_DIVES: Array<{
@@ -74,10 +73,10 @@ const CAPABILITY_DEEP_DIVES: Array<{
     mode: 'content',
     icon: PenTool,
     title: 'Content & SEO Creation',
-    goal: 'Publish high-ranking web copy, blog posts, and App Store listings.',
+    goal: 'Publish high-ranking web copy, blog articles, and meta descriptions.',
     mechanism:
       'Editorial prompting tuned for clean heading hierarchy, concise CTAs, and keyword clarity.',
-    outcome: 'Ready-to-publish articles, release notes, and ASO store descriptions.',
+    outcome: 'Ready-to-publish articles, release notes, and SEO landing page copy.',
     starterPrompt:
       'Draft an SEO-optimized product launch announcement and 155-character meta description for TeleChat 2.0.',
   },
@@ -94,7 +93,7 @@ export function FeaturesPage() {
           Platform Features
         </p>
         <h1 className="text-4xl font-extrabold tracking-tight text-zinc-950 sm:text-5xl dark:text-zinc-50 text-balance">
-          Five Focused AI Workflows Across Web and Mobile
+          Five Focused AI Workflows in One Web Workspace
         </h1>
         <p className="text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400">
           Every capability in TeleChat connects a concrete user goal to a real
@@ -150,7 +149,7 @@ export function FeaturesPage() {
                       text: cap.starterPrompt,
                       mode: cap.mode,
                     });
-                    navigate('/app');
+                    navigate('/chat');
                   }}
                   className="inline-flex items-center gap-2 rounded-lg bg-zinc-950 px-4 py-2.5 text-sm font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 whitespace-nowrap shrink-0"
                 >
@@ -162,11 +161,6 @@ export function FeaturesPage() {
           );
         })}
       </div>
-
-      {/* Interactive Mobile App Preview */}
-      <section className="mt-20 rounded-2xl border border-zinc-200 bg-white p-8 sm:p-10 dark:border-zinc-800 dark:bg-zinc-900/50">
-        <MobileAppSimulator />
-      </section>
     </main>
   );
 }

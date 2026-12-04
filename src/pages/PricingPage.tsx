@@ -25,9 +25,9 @@ const COMPARISON_ROWS = [
     pro: '100 MB',
   },
   {
-    feature: 'iOS & Android Mobile Sync',
+    feature: 'Cloud History & Sync',
     free: 'Included',
-    plus: 'Real-time Priority',
+    plus: 'Full Archive',
     pro: 'Team Workspaces',
   },
   {
@@ -56,7 +56,7 @@ export function PricingPage() {
         `Your TeleChat workspace plan is now set to ${tierId.toUpperCase()}.`,
       );
     } catch {
-      navigate('/app');
+      navigate('/chat');
     }
   };
 

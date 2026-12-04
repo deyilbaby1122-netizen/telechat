@@ -46,6 +46,12 @@ export function usePageSeo(path: string, override?: SeoOverride) {
       description,
     );
     setMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+    setMetaTag(
+      'meta[property="og:image"]',
+      'property',
+      'og:image',
+      `${window.location.origin}/src/assets/images/hero_telechat_studio_1796412599534.jpg`,
+    );
 
     // Twitter Cards
     setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', title);
@@ -54,6 +60,12 @@ export function usePageSeo(path: string, override?: SeoOverride) {
       'name',
       'twitter:description',
       description,
+    );
+    setMetaTag(
+      'meta[name="twitter:image"]',
+      'name',
+      'twitter:image',
+      `${window.location.origin}/src/assets/images/hero_telechat_studio_1796412599534.jpg`,
     );
 
     // Canonical URL

@@ -23,9 +23,9 @@ export function Footer() {
               TeleChat
             </a>
             <p className="max-w-sm text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-              An intelligent AI assistant platform for conversations, full-stack
-              code generation, live website creation, and document analysis across
-              web, iOS, and Android.
+              An intelligent AI assistant website for fast conversations,
+              full-stack code generation, live website building, and document
+              analysis directly in your browser.
             </p>
             <div className="pt-2">
               <button
@@ -55,11 +55,11 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm text-zinc-600 dark:text-zinc-400">
               <li>
                 <a
-                  href="/app"
-                  onClick={(e) => linkClick(e, '/app')}
+                  href="/chat"
+                  onClick={(e) => linkClick(e, '/chat')}
                   className="hover:text-zinc-950 dark:hover:text-zinc-100"
                 >
-                  AI Workspace
+                  Live AI Chat
                 </a>
               </li>
               <li>
@@ -68,7 +68,7 @@ export function Footer() {
                   onClick={(e) => linkClick(e, '/features')}
                   className="hover:text-zinc-950 dark:hover:text-zinc-100"
                 >
-                  Capabilities
+                  Features
                 </a>
               </li>
               <li>
@@ -77,16 +77,7 @@ export function Footer() {
                   onClick={(e) => linkClick(e, '/pricing')}
                   className="hover:text-zinc-950 dark:hover:text-zinc-100"
                 >
-                  Pricing Plans
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/launch-kit"
-                  onClick={(e) => linkClick(e, '/launch-kit')}
-                  className="hover:text-zinc-950 dark:hover:text-zinc-100"
-                >
-                  Mobile & Store Kit
+                  Pricing
                 </a>
               </li>
             </ul>
@@ -94,7 +85,7 @@ export function Footer() {
 
           <div className="md:col-span-3 space-y-3">
             <h3 className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
-              Company & Resources
+              Company & SEO
             </h3>
             <ul className="space-y-2.5 text-sm text-zinc-600 dark:text-zinc-400">
               <li>
@@ -112,7 +103,7 @@ export function Footer() {
                   onClick={(e) => linkClick(e, '/blog')}
                   className="hover:text-zinc-950 dark:hover:text-zinc-100"
                 >
-                  Engineering Blog
+                  Blog & Guides
                 </a>
               </li>
               <li>
@@ -121,7 +112,7 @@ export function Footer() {
                   onClick={(e) => linkClick(e, '/contact')}
                   className="hover:text-zinc-950 dark:hover:text-zinc-100"
                 >
-                  Help Center & Contact
+                  Contact & Help Center
                 </a>
               </li>
               <li>
@@ -134,6 +125,16 @@ export function Footer() {
                   XML Sitemap
                 </a>
               </li>
+              <li>
+                <a
+                  href="/robots.txt"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-zinc-950 dark:hover:text-zinc-100"
+                >
+                  Robots.txt
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -144,7 +145,7 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm text-zinc-600 dark:text-zinc-400">
               {user ? (
                 <li>
-                  <span className="text-zinc-900 dark:text-zinc-100 font-medium">
+                  <span className="font-medium text-zinc-900 dark:text-zinc-100">
                     Signed in as {user.name}
                   </span>
                 </li>
@@ -184,8 +185,8 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-zinc-200 pt-8 text-xs text-zinc-500 sm:flex-row sm:items-center dark:border-zinc-800 dark:text-zinc-400">
-          <p>© {new Date().getFullYear()} TeleChat Platform. All rights reserved.</p>
-          <p>Web · iOS · Android · Clean Permalink SEO Architecture</p>
+          <p>© {new Date().getFullYear()} TeleChat. All rights reserved.</p>
+          <p>Semantic HTML · Clean Permalinks · Schema.org Ready</p>
         </div>
       </div>
     </footer>

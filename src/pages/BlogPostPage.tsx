@@ -128,7 +128,7 @@ export function BlogPostPage({slug}: {slug: string}) {
           </div>
           <button
             type="button"
-            onClick={() => navigate('/app')}
+            onClick={() => navigate('/chat')}
             className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 whitespace-nowrap shrink-0"
           >
             <span>Open Workspace</span>

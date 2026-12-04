@@ -4,8 +4,6 @@ export const SEO_IMAGES = {
   heroStudio: '/src/assets/images/hero_telechat_studio_1796412599534.jpg',
   websiteBuilder:
     '/src/assets/images/feature_website_builder_1796412599982.jpg',
-  mobileShowcase:
-    '/src/assets/images/mobile_telechat_showcase_1796412600117.jpg',
   blogEngineering:
     '/src/assets/images/blog_ai_engineering_1796412601109.jpg',
 };
@@ -20,75 +18,67 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
   '/': {
     title: 'TeleChat — Your Intelligent AI Assistant',
     description:
-      'Chat with TeleChat AI, generate production code, build complete websites, and analyze documents across web, iOS, and Android.',
+      'Chat with TeleChat AI, generate production code, build complete websites, and analyze documents directly in your browser.',
     keywords:
-      'telechat, ai assistant, ai chat, chat with ai, ai website builder, ai code generator, create website with ai, ai app builder, intelligent chatbot, free ai assistant',
+      'telechat, ai assistant, ai chat, chat with ai, ai website builder, ai code generator, create website with ai, intelligent chatbot, free ai assistant',
   },
   '/features': {
     title: 'TeleChat Features — AI Chat, Website Builder & Code',
     description:
-      'Explore TeleChat capabilities including intelligent AI chat, instant HTML website generation, full-stack code assistance, and document analysis.',
+      'Explore TeleChat capabilities including intelligent AI chat, instant HTML website generation, full-stack code assistance, and file analysis.',
     keywords:
       'ai website builder, ai code generator, file analysis ai, telechat features, intelligent chatbot',
   },
   '/pricing': {
-    title: 'TeleChat Pricing — Free, Plus & Pro AI Plans',
+    title: 'TeleChat Pricing — Free, Plus & Pro Web Plans',
     description:
-      'Compare TeleChat Free, Plus, and Pro plans. Start chatting and building websites with AI for free, or scale with unlimited file analysis.',
+      'Compare TeleChat Free, Plus, and Pro web plans. Start chatting and building websites with AI for free, or scale with unlimited file analysis.',
     keywords:
       'free ai assistant, telechat pricing, ai chat subscription, ai website builder pricing',
   },
   '/about': {
-    title: 'About TeleChat — Mission & Platform Architecture',
+    title: 'About TeleChat — Mission & Web Platform Architecture',
     description:
-      'Learn how TeleChat combines fast streaming AI reasoning, clean web architecture, and native mobile engineering for everyday builders.',
+      'Learn how TeleChat combines fast streaming AI reasoning, clean semantic web architecture, and privacy-first design for everyday builders.',
     keywords:
       'about telechat, ai platform, intelligent assistant engineering, privacy-first ai',
   },
   '/blog': {
-    title: 'TeleChat Blog — AI Engineering, SEO & Mobile Guides',
+    title: 'TeleChat Blog — AI Engineering, SEO & Web Guides',
     description:
-      'Read practical guides on building websites with AI, shipping React Native Expo mobile apps, technical SEO, and modern developer workflows.',
+      'Read practical guides on building websites with AI, technical SEO architecture, code generation workflows, and modern web productivity.',
     keywords:
-      'ai blog, create website with ai, ai coding workflows, seo for ai apps',
+      'ai blog, create website with ai, ai coding workflows, seo for ai websites',
   },
   '/contact': {
-    title: 'Contact & Help Center — TeleChat Support',
+    title: 'Contact & Help Center — TeleChat Web Support',
     description:
-      'Browse TeleChat FAQs, technical setup documentation, or send a direct message to our engineering and billing support team.',
-    keywords:
-      'telechat support, telechat help center, contact telechat',
-  },
-  '/launch-kit': {
-    title: 'TeleChat Launch Kit — App Store, Play Store & SEO',
-    description:
-      'Access ready-to-copy Google Play and Apple App Store ASO listings, Next.js SEO code, Express backend, Expo mobile code, and launch checklists.',
-    keywords:
-      'aso optimization, app store publishing, play store listing, telechat launch kit',
+      'Browse TeleChat FAQs, technical SEO documentation, or send a direct message to our support and engineering team.',
+    keywords: 'telechat support, telechat help center, contact telechat',
   },
   '/login': {
-    title: 'Sign In to TeleChat — AI Assistant Workspace',
+    title: 'Sign In to TeleChat — AI Assistant Web Account',
     description:
-      'Sign in to your TeleChat account to access synced AI conversations, saved website builds, and cross-device mobile history.',
+      'Sign in to your TeleChat account to access saved AI conversations, generated website builds, and personalized preferences.',
     keywords: 'telechat login, ai chat sign in',
   },
   '/signup': {
     title: 'Create a TeleChat Account — Start Free Today',
     description:
-      'Register for a free TeleChat account to chat with AI, build websites, analyze documents, and sync across web, iOS, and Android.',
+      'Register for a free TeleChat web account to chat with AI, build responsive websites, write code, and analyze documents.',
     keywords: 'telechat signup, free ai assistant account',
   },
   '/reset-password': {
     title: 'Reset Password — TeleChat Account Recovery',
     description:
-      'Recover access to your TeleChat AI workspace securely with instant password reset.',
+      'Recover access to your TeleChat web account securely with instant password reset.',
     keywords: 'telechat password reset, account recovery',
   },
-  '/app': {
-    title: 'TeleChat Workspace — AI Chat & Website Builder',
+  '/chat': {
+    title: 'Chat with TeleChat — Live AI Assistant & Builder',
     description:
-      'Interactive TeleChat AI workspace for real-time chat, live HTML website generation, code debugging, and document analysis.',
-    keywords: 'telechat workspace, chat with ai, ai website builder',
+      'Use TeleChat live in your browser for fast AI answers, responsive HTML website generation, code writing, and document analysis.',
+    keywords: 'telechat chat, chat with ai, ai website builder, free ai assistant',
   },
 };
 
@@ -107,8 +97,8 @@ export const PRICING_TIERS = [
       {label: 'Daily messages', value: '50 messages / day'},
       {label: 'Website Builder', value: '3 live HTML previews / day'},
       {label: 'File uploads', value: 'Up to 2 MB per file'},
-      {label: 'Mobile sync', value: 'Web, iOS & Android'},
-      {label: 'Response speed', value: 'Standard streaming'},
+      {label: 'History & Sync', value: 'Cloud web history'},
+      {label: 'Response speed', value: 'Fast streaming'},
     ],
   },
   {
@@ -123,9 +113,9 @@ export const PRICING_TIERS = [
     highlighted: true,
     limits: [
       {label: 'Daily messages', value: 'Unlimited standard prompts'},
-      {label: 'Website Builder', value: 'Unlimited previews & ZIP export'},
-      {label: 'File uploads', value: 'Up to 25 MB (PDF, CSV, code, images)'},
-      {label: 'Mobile sync', value: 'Real-time cross-device history'},
+      {label: 'Website Builder', value: 'Unlimited previews & HTML export'},
+      {label: 'File uploads', value: 'Up to 25 MB (CSV, JSON, code, images)'},
+      {label: 'History & Sync', value: 'Full searchable archive'},
       {label: 'Response speed', value: 'Priority low-latency lane'},
     ],
   },
@@ -136,14 +126,14 @@ export const PRICING_TIERS = [
     monthlyPrice: 49,
     annualPrice: 39,
     description:
-      'Dedicated workspace capacity, API access, custom system instructions, and team-wide shared libraries.',
+      'Dedicated capacity, batch analysis, custom SEO meta exports, and shared team prompt libraries.',
     cta: 'Choose Pro',
     highlighted: false,
     limits: [
       {label: 'Daily messages', value: 'Unlimited + batch processing'},
-      {label: 'Website Builder', value: 'Multi-page export + custom SEO meta'},
+      {label: 'Website Builder', value: 'Multi-page export + SEO metadata'},
       {label: 'File uploads', value: 'Up to 100 MB per workspace'},
-      {label: 'Mobile sync', value: 'Team workspaces & role controls'},
+      {label: 'History & Sync', value: 'Team shared libraries'},
       {label: 'Response speed', value: 'Dedicated high-concurrency queue'},
     ],
   },
@@ -181,72 +171,71 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Iterating and exporting clean code',
         paragraphs: [
-          'Once the live iframe preview renders inside the TeleChat workspace, you can request targeted refinements—such as adjusting mobile column stacking or adding a pricing calculator—and export the complete standalone HTML file in one click.',
+          'Once the live preview renders, you can request targeted refinements—such as adjusting mobile column stacking or adding a pricing calculator—and export the complete standalone HTML file in one click.',
         ],
       },
     ],
   },
   {
     slug: 'seo-architecture-for-ai-saas-platforms',
-    title: 'Technical SEO Architecture for AI SaaS Platforms in 2026',
+    title: 'Technical SEO Architecture for AI Websites in 2026',
     excerpt:
-      'A practical checklist covering semantic headings, dynamic XML sitemaps, canonical hygiene, and Schema.org structured data for software products.',
+      'A practical checklist covering semantic headings, dynamic XML sitemaps, canonical hygiene, and Schema.org structured data for web products.',
     category: 'SEO & Growth',
     author: 'Marcus Chen',
     authorRole: 'Growth Systems Engineer',
     publishedAt: 'November 12, 2026',
     readTime: '6 min read',
-    metaTitle: 'Technical SEO Architecture for AI SaaS | TeleChat Blog',
+    metaTitle: 'Technical SEO Architecture for AI Websites | TeleChat Blog',
     metaDescription:
-      'Implement clean permalinks, XML sitemaps, Open Graph cards, and Schema.org JSON-LD markup so Google indexes your AI web platform cleanly.',
+      'Implement clean permalinks, XML sitemaps, Open Graph cards, and Schema.org JSON-LD markup so Google indexes your website cleanly.',
     sections: [
       {
         heading: 'Why clean URLs and semantic headings still win',
         paragraphs: [
-          'Search engines evaluate structure before aesthetics. Every public marketing route should expose one unambiguous H1 element, unique 50–60 character title tags, and descriptive 150–160 character meta descriptions without keyword stuffing.',
+          'Search engines evaluate structure before aesthetics. Every public route should expose one unambiguous H1 element, unique 50–60 character title tags, and descriptive 150–160 character meta descriptions without keyword stuffing.',
           'Avoid parameterized query routes like /page?id=42 for primary documentation or feature pages. Clean permalinks such as /features, /pricing, and /blog/seo-architecture-for-ai-saas-platforms improve crawl clarity and click-through trust.',
         ],
       },
       {
         heading: 'Embedding Schema.org JSON-LD for rich snippets',
         paragraphs: [
-          'Adding SoftwareApplication, Organization, and FAQPage JSON-LD blocks gives crawlers machine-readable context about pricing tiers, supported operating systems (Web, iOS, Android), and common user questions.',
+          'Adding SoftwareApplication, Organization, and FAQPage JSON-LD blocks gives crawlers machine-readable context about pricing tiers, supported capabilities, and common user questions.',
         ],
         codeSnippet: `{
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "TeleChat — AI Assistant",
   "applicationCategory": "ProductivityApplication",
-  "operatingSystem": "Web, iOS, Android"
+  "operatingSystem": "Web"
 }`,
       },
     ],
   },
   {
-    slug: 'shipping-cross-platform-ai-apps-with-expo',
-    title: 'Shipping One AI Assistant Codebase to iOS and Android with Expo',
+    slug: 'ai-prompting-patterns-for-seo-content',
+    title: 'Writing High-Ranking Technical Guides with AI Assistance',
     excerpt:
-      'How we structured the TeleChat React Native mobile app with shared streaming clients, secure token storage, and App Store ASO metadata.',
-    category: 'Mobile Apps',
+      'How editorial teams combine structured outlines, real benchmarks, and clean semantic HTML to rank faster on Google Search.',
+    category: 'SEO & Growth',
     author: 'Priya Nair',
-    authorRole: 'Mobile Platform Lead',
+    authorRole: 'Editorial Systems Lead',
     publishedAt: 'November 4, 2026',
-    readTime: '7 min read',
-    metaTitle: 'Shipping Cross-Platform AI Apps with Expo | TeleChat',
+    readTime: '5 min read',
+    metaTitle: 'Writing High-Ranking Technical Guides with AI | TeleChat',
     metaDescription:
-      'Discover how TeleChat builds native iOS and Android apps from one Expo codebase with onboarding slides, chat drawer navigation, and ASO metadata.',
+      'Discover practical workflows for drafting clear, search-optimized articles with clean headings, concrete examples, and accurate metadata.',
     sections: [
       {
-        heading: 'Six focused screens instead of mobile bloat',
+        heading: 'Lead with search intent and concrete answers',
         paragraphs: [
-          'Mobile AI assistants fail when desktop sidebars and multi-pane settings get crammed onto a 390px screen. TeleChat mobile focuses on six crisp native screens: Splash, 3-slide Onboarding, Auth, Chat, Slide-out Sidebar, and Settings.',
-          'By keeping navigation shallow and touch targets at least 44px tall, users can move from opening the app to sending their first prompt in under two seconds.',
+          'Search engines reward pages that answer the reader’s question immediately instead of burying solutions under generic filler paragraphs. Start every section with the core takeaway, then back it up with examples or code.',
         ],
       },
       {
-        heading: 'Preparing Play Store and App Store listings early',
+        heading: 'Optimize titles, descriptions, and internal links',
         paragraphs: [
-          'App Store Optimization starts before your final build. Aligning your app subtitle, 100-character iOS keyword field, and Google Play short description with real user search intent—such as "ai website builder" and "code generator"—dramatically lifts organic store impressions.',
+          'Pair each article with a concise 50–60 character title tag, a 150–160 character meta description, and natural internal links connecting related feature and pricing pages.',
         ],
       },
     ],
@@ -279,21 +268,21 @@ export const BLOG_POSTS: BlogPost[] = [
 export const FAQ_ITEMS: FaqItem[] = [
   {
     category: 'General',
-    question: 'What can I build with TeleChat?',
+    question: 'What can I do with TeleChat on the web?',
     answer:
-      'TeleChat combines five dedicated workflows in one workspace: conversational AI Chat, live HTML Website Builder, Code Assistant, File & Image Analysis, and long-form Content Creation.',
+      'TeleChat runs directly in your browser and combines five workflows: conversational AI Chat, live HTML Website Builder, Code Assistant, File & Image Analysis, and SEO Content Writing.',
   },
   {
     category: 'Website Builder',
     question: 'Can I preview and export websites generated by TeleChat?',
     answer:
-      'Yes. In Website Builder mode, TeleChat renders an interactive live preview directly beside the generated source code so you can inspect mobile and desktop layouts and download a standalone HTML file.',
+      'Yes. In Website Builder mode, TeleChat renders an interactive live preview directly beside the generated source code so you can inspect the layout and download a standalone HTML file.',
   },
   {
-    category: 'Mobile Apps',
-    question: 'Are iOS and Android mobile apps included?',
+    category: 'SEO',
+    question: 'How is the TeleChat website optimized for Google Search?',
     answer:
-      'Yes. TeleChat includes a complete React Native + Expo mobile project covering Splash, Onboarding, Auth, Chat, Sidebar, and Settings screens, plus ready-to-submit Google Play and Apple App Store ASO metadata.',
+      'Every route features a unique 50–60 character title tag, a 150–160 character meta description, a single H1 heading, clean permalinks, Open Graph and Twitter metadata, dynamic XML sitemap, robots.txt, and Schema.org JSON-LD structured data.',
   },
   {
     category: 'Pricing',
@@ -303,64 +292,8 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     category: 'Security & Privacy',
-    question: 'How are my account credentials and chat histories stored?',
+    question: 'How are my account credentials and AI requests handled?',
     answer:
-      'Passwords are hashed with bcrypt, sessions use signed JWT tokens, and AI requests are routed exclusively through our server-side API layer so provider keys never touch the browser.',
+      'Passwords are hashed with bcrypt, sessions use signed JWT tokens, and AI requests are routed strictly through our server-side API layer so provider keys never reach the browser.',
   },
 ];
-
-export const ASO_METADATA = {
-  googlePlay: {
-    title: 'TeleChat — AI Assistant & Chat',
-    shortDescription:
-      'Your intelligent AI assistant. Chat, write code, build websites, and create content instantly.',
-    fullDescription: `TeleChat — Your all-in-one AI assistant!
-
-Chat with advanced AI, write code instantly, build complete websites, analyze documents, and generate content — all in one powerful app.
-
-FEATURES
-• AI Chat — Smart conversations on any topic
-• Code Assistant — Write, debug, and explain code
-• Website Builder — Build complete websites instantly
-• File Analysis — Read PDFs, docs, spreadsheets
-• Content Creation — Emails, essays, social posts
-• Web Search — Up-to-date information
-• Dark Mode — Easy on the eyes
-
-Download TeleChat — Your intelligent assistant, always with you.`,
-    keywords:
-      'ai,chat,assistant,chatbot,website builder,code generator,ai assistant,smart ai,personal assistant',
-    category: 'Productivity / Tools',
-    graphics: [
-      'App Icon: 512 × 512 px PNG (32-bit, no alpha transparency issues)',
-      'Feature Graphic: 1024 × 500 px PNG/JPEG',
-      'Phone Screenshots: 5–8 screens (1080 × 1920 px or 1242 × 2688 px)',
-    ],
-  },
-  appleAppStore: {
-    name: 'TeleChat — AI Assistant',
-    subtitle: 'Chat, Build & Create with AI',
-    keywords:
-      'ai,chat,assistant,chatbot,website builder,code generator,smart ai,personal assistant',
-    category: 'Productivity',
-    description: `TeleChat — Your all-in-one AI assistant!
-
-Chat with advanced AI, write code instantly, build complete websites, analyze documents, and generate content — all in one powerful app.
-
-FEATURES
-• AI Chat — Smart conversations on any topic
-• Code Assistant — Write, debug, and explain code
-• Website Builder — Build complete websites instantly
-• File Analysis — Read PDFs, docs, spreadsheets
-• Content Creation — Emails, essays, social posts
-• Web Search — Up-to-date information
-• Dark Mode — Easy on the eyes
-
-Download TeleChat — Your intelligent assistant, always with you.`,
-    graphics: [
-      'App Icon: 1024 × 1024 px PNG (no transparency, sRGB)',
-      'iPhone 6.7" Screenshots: 5–8 screens (1290 × 2796 px)',
-      'iPhone 6.5" Screenshots: 5–8 screens (1242 × 2688 px)',
-    ],
-  },
-};

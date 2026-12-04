@@ -9,21 +9,18 @@ import {BlogPage} from './pages/BlogPage';
 import {BlogPostPage} from './pages/BlogPostPage';
 import {ContactPage} from './pages/ContactPage';
 import {LoginPage, ResetPasswordPage, SignUpPage} from './pages/AuthPages';
-import {LaunchKitPage} from './pages/LaunchKitPage';
 import {WorkspacePage} from './pages/WorkspacePage';
 
 function AppRouter() {
   const {currentPath} = useApp();
   const normalized = currentPath.replace(/\/+$/, '') || '/';
 
-  // Open directly into the fast ChatGPT-style TeleChat interface on / and /app
-  if (normalized === '/' || normalized === '/app') {
+  if (normalized === '/chat') {
     return <WorkspacePage />;
   }
 
   let page = <HomePage />;
-  if (normalized === '/overview') page = <HomePage />;
-  else if (normalized === '/features') page = <FeaturesPage />;
+  if (normalized === '/features') page = <FeaturesPage />;
   else if (normalized === '/pricing') page = <PricingPage />;
   else if (normalized === '/about') page = <AboutPage />;
   else if (normalized === '/blog') page = <BlogPage />;
@@ -31,7 +28,6 @@ function AppRouter() {
     const slug = normalized.slice('/blog/'.length);
     page = <BlogPostPage slug={slug} />;
   } else if (normalized === '/contact') page = <ContactPage />;
-  else if (normalized === '/launch-kit') page = <LaunchKitPage />;
   else if (normalized === '/login') page = <LoginPage />;
   else if (normalized === '/signup') page = <SignUpPage />;
   else if (normalized === '/reset-password') page = <ResetPasswordPage />;

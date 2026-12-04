@@ -1,4 +1,4 @@
-import {ArrowRight, Lock, Smartphone, Zap} from 'lucide-react';
+import {ArrowRight, Globe, Lock, Zap} from 'lucide-react';
 import {useApp} from '../context/AppContext';
 import {SEO_IMAGES} from '../data/seoContent';
 import {usePageSeo} from '../lib/seo';
@@ -23,12 +23,12 @@ export function AboutPage() {
             assistant is only as useful as the environment around it. Instead of
             trapping users inside a plain text box, TeleChat pairs fast streaming
             reasoning with live website rendering, code highlighting, file
-            inspection, and synchronized iOS and Android apps.
+            inspection, and search-optimized web architecture.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <button
               type="button"
-              onClick={() => navigate('/app')}
+              onClick={() => navigate('/chat')}
               className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
             >
               <span>Open TeleChat Workspace</span>
@@ -36,10 +36,10 @@ export function AboutPage() {
             </button>
             <button
               type="button"
-              onClick={() => navigate('/launch-kit')}
+              onClick={() => navigate('/features')}
               className="inline-flex items-center gap-2 rounded-lg border border-zinc-300 px-5 py-2.5 text-sm font-semibold text-zinc-900 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-100 dark:hover:bg-zinc-900"
             >
-              <span>View Launch Architecture</span>
+              <span>Explore Features</span>
             </button>
           </div>
         </div>
@@ -67,14 +67,14 @@ export function AboutPage() {
         </section>
 
         <section className="rounded-2xl border border-zinc-200 bg-white p-7 dark:border-zinc-800 dark:bg-zinc-900/50 space-y-3">
-          <Smartphone className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+          <Globe className="h-5 w-5 text-blue-600 dark:text-blue-400" />
           <h2 className="text-lg font-bold text-zinc-950 dark:text-zinc-50">
-            02. Web + Mobile Parity
+            02. Clean Web & SEO Architecture
           </h2>
           <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-            Conversations, preferences, and builder workflows share a unified API
-            contract across our SEO web app and React Native Expo iOS and Android
-            clients.
+            Every route uses semantic HTML5, unique title tags and meta
+            descriptions, clean permalinks, XML sitemaps, and Schema.org JSON-LD
+            structured data for reliable search indexing.
           </p>
         </section>
 

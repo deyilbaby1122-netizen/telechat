@@ -248,7 +248,7 @@ function getSystemInstruction(mode: ChatMode): string {
     case 'content':
       return [
         'You are TeleChat Content Strategist.',
-        'Draft crisp, engaging copy—emails, blog articles, SEO meta descriptions, product announcements, and App Store descriptions.',
+        'Draft crisp, engaging copy—emails, blog articles, SEO meta descriptions, product announcements, and landing page headlines.',
         'Avoid generic buzzwords and tailor tone directly to the target audience.',
       ].join('\n');
     default:
@@ -309,7 +309,6 @@ export function createTeleChatApp(): express.Express {
         'User-agent: *',
         'Allow: /',
         'Disallow: /api/',
-        'Disallow: /app',
         '',
         `Sitemap: ${baseUrl}/sitemap.xml`,
       ].join('\n'),
@@ -321,7 +320,6 @@ export function createTeleChatApp(): express.Express {
     const today = new Date().toISOString().split('T')[0];
     const urls = [
       {loc: '/', priority: '1.0', changefreq: 'daily'},
-      {loc: '/overview', priority: '0.9', changefreq: 'weekly'},
       {loc: '/features', priority: '0.9', changefreq: 'weekly'},
       {loc: '/pricing', priority: '0.9', changefreq: 'weekly'},
       {loc: '/about', priority: '0.8', changefreq: 'monthly'},
@@ -337,7 +335,7 @@ export function createTeleChatApp(): express.Express {
         changefreq: 'monthly',
       },
       {
-        loc: '/blog/shipping-cross-platform-ai-apps-with-expo',
+        loc: '/blog/ai-prompting-patterns-for-seo-content',
         priority: '0.8',
         changefreq: 'monthly',
       },
@@ -346,8 +344,8 @@ export function createTeleChatApp(): express.Express {
         priority: '0.8',
         changefreq: 'monthly',
       },
-      {loc: '/launch-kit', priority: '0.8', changefreq: 'weekly'},
       {loc: '/contact', priority: '0.7', changefreq: 'monthly'},
+      {loc: '/chat', priority: '0.8', changefreq: 'weekly'},
       {loc: '/login', priority: '0.5', changefreq: 'yearly'},
       {loc: '/signup', priority: '0.6', changefreq: 'yearly'},
     ];

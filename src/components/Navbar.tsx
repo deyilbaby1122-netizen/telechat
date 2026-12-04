@@ -5,8 +5,8 @@ import {useApp} from '../context/AppContext';
 const NAV_ITEMS = [
   {label: 'Features', path: '/features'},
   {label: 'Pricing', path: '/pricing'},
+  {label: 'About', path: '/about'},
   {label: 'Blog', path: '/blog'},
-  {label: 'Launch Kit', path: '/launch-kit'},
   {label: 'Contact', path: '/contact'},
 ];
 
@@ -62,10 +62,10 @@ export function Navbar() {
         <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
-            onClick={() => navigate('/app')}
+            onClick={() => navigate('/chat')}
             className="hidden sm:inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
           >
-            Open Workspace
+            Try TeleChat
           </button>
 
           <button
@@ -98,11 +98,11 @@ export function Navbar() {
               type="button"
               onClick={() => {
                 setMobileOpen(false);
-                navigate('/app');
+                navigate('/chat');
               }}
               className="mt-2 w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
             >
-              Open Workspace
+              Try TeleChat
             </button>
           </nav>
         </div>

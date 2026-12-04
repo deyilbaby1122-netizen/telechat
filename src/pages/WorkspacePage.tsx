@@ -22,7 +22,6 @@ import {
   PenTool,
   RotateCcw,
   Settings,
-  Smartphone,
   Square,
   SquarePen,
   Sun,
@@ -79,7 +78,7 @@ const WORKSPACE_MODES: Array<{
   {
     id: 'content',
     label: 'Writing & SEO',
-    description: 'Articles, emails & ASO copy',
+    description: 'Articles, emails & SEO copy',
     icon: PenTool,
   },
 ];
@@ -215,7 +214,7 @@ function CodeBlock({
 }
 
 export function WorkspacePage() {
-  usePageSeo('/');
+  usePageSeo('/chat');
   const {
     navigate,
     user,
@@ -768,15 +767,15 @@ export function WorkspacePage() {
           )}
         </div>
 
-        {/* Sidebar Footer: Platform & User Account */}
+        {/* Sidebar Footer: Website Link & User Account */}
         <div className="border-t border-zinc-200/80 p-2 space-y-0.5 dark:border-white/10">
           <button
             type="button"
-            onClick={() => navigate('/launch-kit')}
+            onClick={() => navigate('/')}
             className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium text-zinc-600 hover:bg-black/5 dark:text-zinc-400 dark:hover:bg-white/10"
           >
-            <Smartphone className="h-4 w-4 shrink-0" />
-            <span className="truncate">Mobile Apps & Store Kit</span>
+            <Globe className="h-4 w-4 shrink-0" />
+            <span className="truncate">Back to Website</span>
           </button>
 
           <button
@@ -921,10 +920,10 @@ export function WorkspacePage() {
 
             <button
               type="button"
-              onClick={() => navigate('/overview')}
+              onClick={() => navigate('/')}
               className="hidden sm:inline-flex rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-600 hover:bg-black/5 dark:text-zinc-300 dark:hover:bg-white/10"
             >
-              Website & SEO
+              Website
             </button>
 
             <button

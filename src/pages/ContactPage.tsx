@@ -57,7 +57,7 @@ export function ContactPage() {
         </h1>
         <p className="text-base text-zinc-600 dark:text-zinc-400">
           Search our help center answers or reach out directly for technical
-          support, mobile publishing assistance, or enterprise billing.
+          support, SEO guidance, or enterprise billing.
         </p>
       </div>
 
@@ -74,7 +74,7 @@ export function ContactPage() {
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search questions (e.g. Website Builder, Mobile, Security)..."
+                placeholder="Search questions (e.g. Website Builder, SEO, Security)..."
                 aria-label="Search Help Center"
                 className="w-full rounded-xl border border-zinc-200 bg-white py-2.5 pr-4 pl-10 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-blue-600 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
               />
@@ -185,7 +185,7 @@ export function ContactPage() {
               >
                 <option>General Inquiry</option>
                 <option>Technical Support</option>
-                <option>iOS / Android App Store Setup</option>
+                <option>Website Builder & SEO</option>
                 <option>Billing & Team Plans</option>
               </select>
             </div>

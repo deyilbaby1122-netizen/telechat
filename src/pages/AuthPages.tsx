@@ -18,7 +18,7 @@ export function LoginPage() {
     try {
       const {token, user} = await loginUser({email, password});
       setSession(token, user);
-      navigate('/app');
+      navigate('/chat');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to sign in.');
     } finally {
@@ -137,7 +137,7 @@ export function SignUpPage() {
     try {
       const {token, user} = await registerUser({name, email, password});
       setSession(token, user);
-      navigate('/app');
+      navigate('/chat');
     } catch (err) {
       setError(
         err instanceof Error ? err.message : 'Unable to create account.',
@@ -154,7 +154,7 @@ export function SignUpPage() {
           Create your TeleChat account
         </h1>
         <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-          Start free on web, iOS, and Android. No credit card required.
+          Start free right in your browser. No credit card required.
         </p>
 
         {error && (
