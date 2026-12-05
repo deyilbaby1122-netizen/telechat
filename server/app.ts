@@ -11,7 +11,8 @@ import jwt from 'jsonwebtoken';
 import JSZip from 'jszip';
 import {GoogleGenAI, ThinkingLevel} from '@google/genai';
 
-dotenv.config();
+dotenv.config({path: '.env.local', quiet: true});
+dotenv.config({quiet: true});
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -72,12 +73,15 @@ let cachedKey: string | undefined;
 
 function getGeminiClient(): GoogleGenAI {
   const rawKey =
-    process.env.GEMINI_API_KEY?.trim() || process.env.GOOGLE_API_KEY?.trim();
+    process.env.GEMINI_API_KEY?.trim() ||
+    process.env.GOOGLE_API_KEY?.trim() ||
+    process.env.GOOGLE_GENERATIVE_AI_API_KEY?.trim() ||
+    process.env.API_KEY?.trim();
   const apiKey =
     rawKey && rawKey !== 'MY_GEMINI_API_KEY' ? rawKey : undefined;
   if (!apiKey) {
     throw new Error(
-      'GEMINI_API_KEY is not configured. Please add it in your environment variables.',
+      'GEMINI_API_KEY is not configured. In AI Studio, add it in Settings > Secrets. On Vercel, add GEMINI_API_KEY under Project Settings > Environment Variables and redeploy.',
     );
   }
   if (!cachedAi || cachedKey !== apiKey) {
