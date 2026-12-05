@@ -16,11 +16,29 @@ dotenv.config();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// On Vercel Serverless, only /tmp is writable; locally use ./data
-const IS_SERVERLESS = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
-const DATA_DIR = IS_SERVERLESS
-  ? path.join(os.tmpdir(), 'telechat-data')
-  : path.resolve(process.cwd(), 'data');
+// On Vercel/read-only containers, use os.tmpdir(); locally use ./data if writable
+function resolveDataDir(): string {
+  const isServerless = Boolean(
+    process.env.VERCEL ||
+      process.env.AWS_LAMBDA_FUNCTION_NAME ||
+      process.env.K_SERVICE,
+  );
+  if (isServerless) {
+    return path.join(os.tmpdir(), 'telechat-data');
+  }
+  const localDir = path.resolve(process.cwd(), 'data');
+  try {
+    if (!fs.existsSync(localDir)) {
+      fs.mkdirSync(localDir, {recursive: true});
+    }
+    fs.accessSync(localDir, fs.constants.W_OK);
+    return localDir;
+  } catch {
+    return path.join(os.tmpdir(), 'telechat-data');
+  }
+}
+
+const DATA_DIR = resolveDataDir();
 const STORE_FILE = path.join(DATA_DIR, 'telechat-store.json');
 const SECRET_FILE = path.join(DATA_DIR, '.jwt-secret');
 
@@ -53,7 +71,10 @@ let cachedAi: GoogleGenAI | null = null;
 let cachedKey: string | undefined;
 
 function getGeminiClient(): GoogleGenAI {
-  const apiKey = process.env.GEMINI_API_KEY;
+  const rawKey =
+    process.env.GEMINI_API_KEY?.trim() || process.env.GOOGLE_API_KEY?.trim();
+  const apiKey =
+    rawKey && rawKey !== 'MY_GEMINI_API_KEY' ? rawKey : undefined;
   if (!apiKey) {
     throw new Error(
       'GEMINI_API_KEY is not configured. Please add it in your environment variables.',
@@ -157,7 +178,11 @@ function readStore(): StoreData {
 
 function writeStore(data: StoreData): void {
   memoryStore = data;
-  if (IS_SERVERLESS) {
+  if (
+    process.env.VERCEL ||
+    process.env.AWS_LAMBDA_FUNCTION_NAME ||
+    process.env.K_SERVICE
+  ) {
     try {
       ensureDataDir();
       fs.writeFileSync(STORE_FILE, JSON.stringify(data));
@@ -168,12 +193,16 @@ function writeStore(data: StoreData): void {
   }
   if (writeTimer) clearTimeout(writeTimer);
   writeTimer = setTimeout(() => {
-    const tmpFile = `${STORE_FILE}.${process.pid}.tmp`;
-    ensureDataDir();
-    fs.promises
-      .writeFile(tmpFile, JSON.stringify(data))
-      .then(() => fs.promises.rename(tmpFile, STORE_FILE))
-      .catch(() => {});
+    try {
+      const tmpFile = `${STORE_FILE}.${process.pid}.tmp`;
+      ensureDataDir();
+      fs.promises
+        .writeFile(tmpFile, JSON.stringify(data))
+        .then(() => fs.promises.rename(tmpFile, STORE_FILE))
+        .catch(() => {});
+    } catch {
+      // Ignore disk persistence errors; memoryStore remains active
+    }
   }, 50);
 }
 
@@ -220,44 +249,87 @@ function sanitizeUser(user: StoredUser) {
   };
 }
 
-function getSystemInstruction(mode: ChatMode): string {
+function formatCurrentDateContext(timeZone?: string): {
+  dateText: string;
+  year: number;
+} {
+  const now = new Date();
+  let tz = 'UTC';
+  if (timeZone && typeof timeZone === 'string') {
+    try {
+      new Intl.DateTimeFormat('en-US', {timeZone}).format(now);
+      tz = timeZone;
+    } catch {
+      tz = 'UTC';
+    }
+  }
+  const dateText = new Intl.DateTimeFormat('en-US', {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: tz,
+  }).format(now);
+  const yearStr = new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+    timeZone: tz,
+  }).format(now);
+  return {dateText, year: Number(yearStr) || now.getUTCFullYear()};
+}
+
+function getSystemInstruction(mode: ChatMode, clientTimeZone?: string): string {
+  const {dateText, year} = formatCurrentDateContext(clientTimeZone);
+  const timeContext = [
+    `Today's date is ${dateText}. The current year is ${year}.`,
+    `Always treat ${year} as the present year (never say the current year is 2024 or 2025) when answering date/time questions, generating copyrights, or planning roadmaps.`,
+    'TeleChat 2026 currently includes: AI Chat (Instant & Deep), Live HTML Website Builder, Code Assistant, File & Image Analysis, SEO Content Studio, and Technical SEO (XML sitemap, robots.txt, JSON-LD). Coming in 2027: Real-Time Voice Mode, Multi-Page Project ZIP Exports, Live Web Search Citations, Shared Team Workspaces, Built-In Visual Generation, and Automated SEO Audits.',
+  ].join('\n');
+
+  let roleInstruction: string;
   switch (mode) {
     case 'website':
-      return [
+      roleInstruction = [
         'You are TeleChat Website Builder, an expert senior web designer and front-end engineer.',
         'When the user asks to create or update a website, landing page, portfolio, or web app:',
         '1. Provide a concise 1-2 sentence overview of the layout.',
         '2. Immediately output ONE complete, self-contained, responsive HTML5 document inside a single ```html fenced code block.',
         '3. Load Tailwind CSS via `<script src="https://cdn.tailwindcss.com"></script>` in the <head>, use clean semantic HTML5, Google Fonts, high-contrast typography, accessible spacing, and interactive vanilla JS where appropriate.',
-        '4. Ensure the rendered site looks cohesive, modern, and production-ready without placeholder Lorem Ipsum.',
+        `4. Ensure the rendered site looks cohesive, modern, and production-ready without placeholder Lorem Ipsum (use ${year} for any current footer copyright year).`,
       ].join('\n');
+      break;
     case 'code':
-      return [
+      roleInstruction = [
         'You are TeleChat Code Assistant, a principal software engineer.',
         'Write clean, idiomatic, strongly typed code with clear edge-case handling.',
         'Always label fenced code blocks with the exact language identifier (e.g. ```tsx, ```ts, ```py, ```sql).',
         'Keep explanations crisp, actionable, and focused on architecture, complexity, and security.',
       ].join('\n');
+      break;
     case 'analysis':
-      return [
+      roleInstruction = [
         'You are TeleChat File & Data Analyst.',
         'Examine uploaded documents, spreadsheets, logs, JSON payloads, or images carefully.',
         'Extract concrete facts, tabular summaries, anomalies, and actionable recommendations.',
         'Use clean Markdown tables and bullet points grounded strictly in the provided data.',
       ].join('\n');
+      break;
     case 'content':
-      return [
+      roleInstruction = [
         'You are TeleChat Content Strategist.',
         'Draft crisp, engaging copy—emails, blog articles, SEO meta descriptions, product announcements, and landing page headlines.',
         'Avoid generic buzzwords and tailor tone directly to the target audience.',
       ].join('\n');
+      break;
     default:
-      return [
+      roleInstruction = [
         'You are TeleChat, an intelligent, accurate, and thoughtful AI assistant.',
         'Answer clearly using clean Markdown headings, concise lists, and formatted code blocks when helpful.',
         'Verify logic carefully and state any assumptions explicitly.',
       ].join('\n');
+      break;
   }
+
+  return `${roleInstruction}\n\n${timeContext}`;
 }
 
 function getBaseUrl(req: Request): string {
@@ -569,191 +641,254 @@ ${urls
 
   // --- GEMINI AI STREAMING CHAT ENDPOINT ---
   app.post('/api/chat/stream', resolveIdentity, async (req: AuthRequest, res) => {
-    const {
-      conversationId,
-      message,
-      mode = 'chat',
-      speed = 'instant',
-      attachment,
-    } = req.body ?? {};
-    const validModes: ChatMode[] = [
-      'chat',
-      'website',
-      'code',
-      'analysis',
-      'content',
-    ];
-    const selectedMode: ChatMode = validModes.includes(mode) ? mode : 'chat';
-
-    if (
-      typeof message !== 'string' ||
-      (!message.trim() && !attachment?.textContent && !attachment?.base64Data)
-    ) {
-      return res
-        .status(400)
-        .json({error: 'Please enter a prompt or attach a file.'});
-    }
-
-    let ai: GoogleGenAI;
     try {
-      ai = getGeminiClient();
-    } catch (err) {
-      return res.status(500).json({
-        error: err instanceof Error ? err.message : 'Gemini API key missing.',
-      });
-    }
-
-    const store = readStore();
-    let conversation = conversationId
-      ? store.conversations.find(
-          (c) => c.id === conversationId && c.ownerId === req.ownerKey,
-        )
-      : undefined;
-
-    const now = new Date().toISOString();
-    if (!conversation) {
-      const trimmedTitle =
-        message.trim().slice(0, 48) ||
-        (attachment?.name ? `Analysis: ${attachment.name}` : 'New Chat');
-      conversation = {
-        id: crypto.randomUUID(),
-        ownerId: req.ownerKey!,
-        title:
-          trimmedTitle.length === 48 ? `${trimmedTitle}...` : trimmedTitle,
-        mode: selectedMode,
-        messages: [],
-        createdAt: now,
-        updatedAt: now,
-      };
-      store.conversations.push(conversation);
-    }
-
-    const userMessage: StoredMessage = {
-      id: crypto.randomUUID(),
-      role: 'user',
-      content: message.trim() || `Analyze attached file: ${attachment?.name}`,
-      mode: selectedMode,
-      attachment: attachment
-        ? {
-            name: String(attachment.name || 'file'),
-            mimeType: String(attachment.mimeType || 'text/plain'),
-            size: Number(attachment.size || 0),
-            previewText: attachment.textContent
-              ? String(attachment.textContent).slice(0, 400)
-              : undefined,
-          }
-        : undefined,
-      createdAt: now,
-    };
-
-    conversation.messages.push(userMessage);
-    conversation.mode = selectedMode;
-    conversation.updatedAt = now;
-    writeStore(store);
-
-    res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
-    res.setHeader('Cache-Control', 'no-cache, no-transform');
-    res.setHeader('Connection', 'keep-alive');
-    res.setHeader('X-Accel-Buffering', 'no');
-    res.flushHeaders?.();
-
-    let closed = false;
-    res.on('close', () => {
-      if (!res.writableEnded) {
-        closed = true;
+      let body: Record<string, unknown> = {};
+      if (typeof req.body === 'string') {
+        try {
+          body = JSON.parse(req.body) as Record<string, unknown>;
+        } catch {
+          return res.status(400).json({error: 'Invalid JSON request body.'});
+        }
+      } else if (req.body && typeof req.body === 'object') {
+        body = req.body as Record<string, unknown>;
       }
-    });
 
-    const sendEvent = (payload: Record<string, unknown>) => {
-      if (!closed) {
-        res.write(`data: ${JSON.stringify(payload)}\n\n`);
+      const conversationId =
+        typeof body.conversationId === 'string'
+          ? body.conversationId
+          : undefined;
+      const message = typeof body.message === 'string' ? body.message : '';
+      const mode = body.mode as ChatMode | undefined;
+      const speed = body.speed === 'balanced' ? 'balanced' : 'instant';
+      const clientTimeZone =
+        typeof body.clientTimeZone === 'string'
+          ? body.clientTimeZone
+          : undefined;
+      const attachment =
+        body.attachment && typeof body.attachment === 'object'
+          ? (body.attachment as {
+              name?: string;
+              mimeType?: string;
+              size?: number;
+              textContent?: string;
+              base64Data?: string;
+            })
+          : undefined;
+
+      const validModes: ChatMode[] = [
+        'chat',
+        'website',
+        'code',
+        'analysis',
+        'content',
+      ];
+      const selectedMode: ChatMode =
+        mode && validModes.includes(mode) ? mode : 'chat';
+
+      if (
+        !message.trim() &&
+        !attachment?.textContent &&
+        !attachment?.base64Data
+      ) {
+        return res
+          .status(400)
+          .json({error: 'Please enter a prompt or attach a file.'});
       }
-    };
 
-    sendEvent({conversationId: conversation.id});
-
-    try {
-      const recentHistory = conversation.messages.slice(-17, -1);
-      const contents: Array<{
-        role: string;
-        parts: Array<
-          {text: string} | {inlineData: {mimeType: string; data: string}}
-        >;
-      }> = recentHistory.map((m) => ({
-        role: m.role === 'assistant' ? 'model' : 'user',
-        parts: [{text: m.content}],
-      }));
-
-      const currentParts: Array<
-        | {text: string}
-        | {inlineData: {mimeType: string; data: string}}
-      > = [];
-
-      if (attachment?.base64Data && attachment?.mimeType) {
-        currentParts.push({
-          inlineData: {
-            mimeType: String(attachment.mimeType),
-            data: String(attachment.base64Data),
-          },
+      let ai: GoogleGenAI;
+      try {
+        ai = getGeminiClient();
+      } catch (err) {
+        return res.status(500).json({
+          error:
+            err instanceof Error ? err.message : 'Gemini API key missing.',
         });
       }
 
-      let promptText = message.trim();
-      if (attachment?.textContent) {
-        promptText = `${promptText ? `${promptText}\n\n` : ''}Attached file (${attachment.name}):\n\`\`\`\n${String(attachment.textContent).slice(0, 60000)}\n\`\`\``;
-      }
-      currentParts.push({text: promptText || 'Analyze the attached file.'});
-      contents.push({role: 'user', parts: currentParts});
+      const store = readStore();
+      let conversation = conversationId
+        ? store.conversations.find(
+            (c) => c.id === conversationId && c.ownerId === req.ownerKey,
+          )
+        : undefined;
 
-      const useBalanced = speed === 'balanced';
-      const modelName = useBalanced
-        ? 'gemini-4-hydrogen'
-        : 'gemini-3.1-flash-lite';
-      const thinkingLevel = useBalanced
-        ? ThinkingLevel.LOW
-        : ThinkingLevel.MINIMAL;
-
-      const stream = await ai.models.generateContentStream({
-        model: modelName,
-        contents,
-        config: {
-          systemInstruction: getSystemInstruction(selectedMode),
-          thinkingConfig: {thinkingLevel},
-        },
-      });
-
-      let fullReply = '';
-      for await (const chunk of stream) {
-        if (closed) break;
-        const text = chunk.text ?? '';
-        if (text) {
-          fullReply += text;
-          sendEvent({chunk: text, conversationId: conversation.id});
-        }
+      const now = new Date().toISOString();
+      if (!conversation) {
+        const trimmedTitle =
+          message.trim().slice(0, 48) ||
+          (attachment?.name ? `Analysis: ${attachment.name}` : 'New Chat');
+        conversation = {
+          id: crypto.randomUUID(),
+          ownerId: req.ownerKey!,
+          title:
+            trimmedTitle.length === 48 ? `${trimmedTitle}...` : trimmedTitle,
+          mode: selectedMode,
+          messages: [],
+          createdAt: now,
+          updatedAt: now,
+        };
+        store.conversations.push(conversation);
       }
 
-      const assistantMessage: StoredMessage = {
+      const userMessage: StoredMessage = {
         id: crypto.randomUUID(),
-        role: 'assistant',
-        content: fullReply || 'No response was generated. Please try again.',
+        role: 'user',
+        content:
+          message.trim() || `Analyze attached file: ${attachment?.name || 'file'}`,
         mode: selectedMode,
-        createdAt: new Date().toISOString(),
+        attachment: attachment
+          ? {
+              name: String(attachment.name || 'file'),
+              mimeType: String(attachment.mimeType || 'text/plain'),
+              size: Number(attachment.size || 0),
+              previewText: attachment.textContent
+                ? String(attachment.textContent).slice(0, 400)
+                : undefined,
+            }
+          : undefined,
+        createdAt: now,
       };
 
-      conversation.messages.push(assistantMessage);
-      conversation.updatedAt = new Date().toISOString();
+      conversation.messages.push(userMessage);
+      conversation.mode = selectedMode;
+      conversation.updatedAt = now;
       writeStore(store);
 
-      sendEvent({done: true, conversation});
-      res.end();
-    } catch (err) {
-      console.error('Gemini chat stream error:', err);
+      res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-cache, no-transform');
+      res.setHeader('Connection', 'keep-alive');
+      res.setHeader('X-Accel-Buffering', 'no');
+      res.flushHeaders?.();
+
+      let closed = false;
+      res.on('close', () => {
+        if (!res.writableEnded) {
+          closed = true;
+        }
+      });
+
+      const sendEvent = (payload: Record<string, unknown>) => {
+        if (!closed && !res.writableEnded) {
+          res.write(`data: ${JSON.stringify(payload)}\n\n`);
+        }
+      };
+
+      sendEvent({conversationId: conversation.id});
+
+      try {
+        const recentHistory = conversation.messages.slice(-17, -1);
+        const contents: Array<{
+          role: string;
+          parts: Array<
+            {text: string} | {inlineData: {mimeType: string; data: string}}
+          >;
+        }> = [];
+
+        for (const m of recentHistory) {
+          const textVal = String(m.content || '').trim();
+          if (!textVal) continue;
+          const role = m.role === 'assistant' ? 'model' : 'user';
+          const prev = contents[contents.length - 1];
+          if (prev && prev.role === role) {
+            prev.parts.push({text: textVal});
+          } else {
+            contents.push({role, parts: [{text: textVal}]});
+          }
+        }
+
+        const currentParts: Array<
+          | {text: string}
+          | {inlineData: {mimeType: string; data: string}}
+        > = [];
+
+        if (attachment?.base64Data && attachment?.mimeType) {
+          currentParts.push({
+            inlineData: {
+              mimeType: String(attachment.mimeType),
+              data: String(attachment.base64Data),
+            },
+          });
+        }
+
+        let promptText = message.trim();
+        if (attachment?.textContent) {
+          promptText = `${promptText ? `${promptText}\n\n` : ''}Attached file (${attachment.name || 'file'}):\n\`\`\`\n${String(attachment.textContent).slice(0, 60000)}\n\`\`\``;
+        }
+        currentParts.push({text: promptText || 'Analyze the attached file.'});
+
+        const lastTurn = contents[contents.length - 1];
+        if (lastTurn && lastTurn.role === 'user') {
+          lastTurn.parts.push(...currentParts);
+        } else {
+          contents.push({role: 'user', parts: currentParts});
+        }
+
+        const useBalanced = speed === 'balanced';
+        const modelName = useBalanced
+          ? 'gemini-4-hydrogen'
+          : 'gemini-3.1-flash-lite';
+        const thinkingLevel = useBalanced
+          ? ThinkingLevel.LOW
+          : ThinkingLevel.MINIMAL;
+
+        const stream = await ai.models.generateContentStream({
+          model: modelName,
+          contents,
+          config: {
+            systemInstruction: getSystemInstruction(
+              selectedMode,
+              clientTimeZone,
+            ),
+            thinkingConfig: {thinkingLevel},
+          },
+        });
+
+        let fullReply = '';
+        for await (const chunk of stream) {
+          if (closed) break;
+          const text = chunk.text ?? '';
+          if (text) {
+            fullReply += text;
+            sendEvent({chunk: text, conversationId: conversation.id});
+          }
+        }
+
+        const assistantMessage: StoredMessage = {
+          id: crypto.randomUUID(),
+          role: 'assistant',
+          content: fullReply || 'No response was generated. Please try again.',
+          mode: selectedMode,
+          createdAt: new Date().toISOString(),
+        };
+
+        conversation.messages.push(assistantMessage);
+        conversation.updatedAt = new Date().toISOString();
+        writeStore(store);
+
+        sendEvent({done: true, conversation});
+        res.end();
+      } catch (err) {
+        console.error('Gemini chat stream error:', err);
+        const errMsg =
+          err instanceof Error
+            ? err.message
+            : 'Failed to generate response from AI.';
+        sendEvent({error: errMsg});
+        res.end();
+      }
+    } catch (outerErr) {
+      console.error('Chat endpoint unexpected error:', outerErr);
       const errMsg =
-        err instanceof Error
-          ? err.message
-          : 'Failed to generate response from AI.';
-      sendEvent({error: errMsg});
-      res.end();
+        outerErr instanceof Error
+          ? outerErr.message
+          : 'Unexpected server error while processing chat request.';
+      if (!res.headersSent) {
+        return res.status(500).json({error: errMsg});
+      }
+      if (!res.writableEnded) {
+        res.write(`data: ${JSON.stringify({error: errMsg})}\n\n`);
+        res.end();
+      }
     }
   });
 
@@ -830,6 +965,33 @@ ${urls
         .json({error: 'Unable to package TeleChat launch kit.'});
     }
   });
+
+  // Express JSON error handler (prevents HTML 500 pages on API parse/middleware errors)
+  app.use(
+    (
+      err: Error & {status?: number; type?: string},
+      req: Request,
+      res: Response,
+      next: NextFunction,
+    ) => {
+      if (!req.path.startsWith('/api')) {
+        return next(err);
+      }
+      console.error('Express API error:', err);
+      if (res.headersSent) {
+        return res.end();
+      }
+      const status =
+        typeof err.status === 'number' && err.status >= 400 && err.status < 600
+          ? err.status
+          : 500;
+      const message =
+        err.type === 'entity.too.large'
+          ? 'Attachment or message payload is too large (max 15 MB).'
+          : err.message || 'Internal server error.';
+      return res.status(status).json({error: message});
+    },
+  );
 
   return app;
 }

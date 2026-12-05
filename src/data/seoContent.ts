@@ -16,18 +16,18 @@ export interface RouteSeoConfig {
 
 export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
   '/': {
-    title: 'TeleChat — Your Intelligent AI Assistant',
+    title: 'TeleChat — Your Intelligent AI Assistant (2026)',
     description:
-      'Chat with TeleChat AI, generate production code, build complete websites, and analyze documents directly in your browser.',
+      'Use TeleChat 2026 AI Chat, live HTML Website Builder, Code Assistant, and SEO tools in your browser—with voice, team workspaces, and more coming in 2027.',
     keywords:
-      'telechat, ai assistant, ai chat, chat with ai, ai website builder, ai code generator, create website with ai, intelligent chatbot, free ai assistant',
+      'telechat, ai assistant 2026, ai chat, chat with ai, ai website builder, ai code generator, create website with ai, intelligent chatbot, telechat 2027 roadmap',
   },
   '/features': {
-    title: 'TeleChat Features — AI Chat, Website Builder & Code',
+    title: 'TeleChat Features — All 2026 Tools & 2027 Roadmap',
     description:
-      'Explore TeleChat capabilities including intelligent AI chat, instant HTML website generation, full-stack code assistance, and file analysis.',
+      'Explore all TeleChat 2026 features including AI Chat, Website Builder, Code Assistant, File Analysis, and SEO—plus voice and team tools coming in 2027.',
     keywords:
-      'ai website builder, ai code generator, file analysis ai, telechat features, intelligent chatbot',
+      'telechat 2026 features, ai website builder, ai code generator, file analysis ai, telechat 2027 coming soon',
   },
   '/pricing': {
     title: 'TeleChat Pricing — Free, Plus & Pro Web Plans',
@@ -265,12 +265,77 @@ export const BLOG_POSTS: BlogPost[] = [
   },
 ];
 
+export interface RoadmapItem {
+  id: string;
+  quarter: string;
+  title: string;
+  summary: string;
+  detail: string;
+}
+
+export const ROADMAP_2027: RoadmapItem[] = [
+  {
+    id: 'voice-2027',
+    quarter: 'Q1 2027',
+    title: 'Real-Time Voice & Live Audio Mode',
+    summary: 'Hands-free two-way voice conversations directly in the browser.',
+    detail:
+      'Speak naturally with TeleChat for rapid brainstorming, live code walkthroughs, and spoken explanations with low-latency audio streaming.',
+  },
+  {
+    id: 'multipage-2027',
+    quarter: 'Q1 2027',
+    title: 'Multi-Page Website & Project ZIP Export',
+    summary: 'Generate full multi-route websites with shared navigation and SEO.',
+    detail:
+      'Expand Website Builder from single-page previews into complete multi-page HTML and Tailwind project bundles ready to deploy anywhere.',
+  },
+  {
+    id: 'grounding-2027',
+    quarter: 'Q2 2027',
+    title: 'Live Web Search & Source Citations',
+    summary: 'Verified answers backed by live web results and clickable links.',
+    detail:
+      'Pull current documentation, benchmarks, and market updates directly into your chat threads with inline source verification.',
+  },
+  {
+    id: 'teams-2027',
+    quarter: 'Q2 2027',
+    title: 'Shared Team Workspaces & Prompt Libraries',
+    summary: 'Collaborate on threads, saved builds, and reusable team prompts.',
+    detail:
+      'Organize shared folders for engineering, editorial, and growth teams with role permissions and consistent brand instructions.',
+  },
+  {
+    id: 'visuals-2027',
+    quarter: 'Q3 2027',
+    title: 'Built-In Visual & Diagram Generation',
+    summary: 'Generate custom hero visuals and social cards inside the chat.',
+    detail:
+      'Pair Website Builder and Content Studio with instant bespoke graphics and Open Graph banners sized for web publishing.',
+  },
+  {
+    id: 'deploy-2027',
+    quarter: 'Q4 2027',
+    title: 'Automated SEO Audits & One-Click Publish',
+    summary: 'Continuous title, sitemap, and Git repository deployment checks.',
+    detail:
+      'Validate meta lengths, canonical links, and structured data before shipping generated sites straight to your live domain.',
+  },
+];
+
 export const FAQ_ITEMS: FaqItem[] = [
   {
     category: 'General',
-    question: 'What can I do with TeleChat on the web?',
+    question: 'What is included in TeleChat in 2026?',
     answer:
-      'TeleChat runs directly in your browser and combines five workflows: conversational AI Chat, live HTML Website Builder, Code Assistant, File & Image Analysis, and SEO Content Writing.',
+      'TeleChat 2026 runs directly in your browser and includes six production tools: Instant and Deep streaming AI Chat, Live HTML Website Builder, Full-Stack Code Assistant, File & Image Analysis, SEO Content Writing, and Technical SEO infrastructure (XML sitemap, robots.txt, and JSON-LD).',
+  },
+  {
+    category: '2027 Roadmap',
+    question: 'What new features are coming to TeleChat in 2027?',
+    answer:
+      'Planned 2027 releases include Real-Time Browser Voice Mode, Multi-Page Website Project Exports, Live Web Search Citations, Shared Team Workspaces, Built-In Visual Generation, and Automated SEO Audits & One-Click Publishing.',
   },
   {
     category: 'Website Builder',

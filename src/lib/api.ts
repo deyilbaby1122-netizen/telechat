@@ -173,16 +173,28 @@ export async function streamChatMessage(params: {
       message: params.message,
       mode: params.mode,
       speed: params.speed ?? 'instant',
+      clientTimeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
       attachment: params.attachment,
     }),
   });
 
   if (!res.ok) {
-    const errBody = await res.json().catch(() => ({}));
+    const rawText = await res.text().catch(() => '');
+    let parsedError: string | undefined;
+    try {
+      const errBody = JSON.parse(rawText) as {error?: unknown};
+      if (typeof errBody?.error === 'string' && errBody.error.trim()) {
+        parsedError = errBody.error;
+      }
+    } catch {
+      // Non-JSON response body
+    }
+    const cleanSnippet = rawText.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
     throw new Error(
-      typeof errBody?.error === 'string'
-        ? errBody.error
-        : `Chat request failed (${res.status})`,
+      parsedError ||
+        (cleanSnippet
+          ? `Chat request failed (${res.status}): ${cleanSnippet.slice(0, 180)}`
+          : `Chat request failed (${res.status})`),
     );
   }
 

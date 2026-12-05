@@ -1,6 +1,7 @@
 import React, {useMemo, useState} from 'react';
 import {
   ArrowRight,
+  CalendarClock,
   ChevronDown,
   Code2,
   FileSearch,
@@ -10,7 +11,7 @@ import {
   Send,
 } from 'lucide-react';
 import {useApp} from '../context/AppContext';
-import {FAQ_ITEMS, SEO_IMAGES} from '../data/seoContent';
+import {FAQ_ITEMS, ROADMAP_2027, SEO_IMAGES} from '../data/seoContent';
 import {usePageSeo} from '../lib/seo';
 import {SafeImage} from '../components/SafeImage';
 import type {ChatMode} from '../types/telechat';
@@ -75,15 +76,16 @@ export function HomePage() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6 space-y-6">
             <p className="text-sm font-medium text-blue-600 dark:text-blue-400">
-              Fast AI Chat · Live Website Builder · Production SEO
+              2026 Web Release · AI Chat & Website Builder · More Coming in 2027
             </p>
             <h1 className="text-4xl font-extrabold tracking-tight text-zinc-950 sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08] dark:text-zinc-50 text-balance">
               TeleChat — Your Intelligent AI Assistant
             </h1>
             <p className="max-w-xl text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400">
               Chat with AI, generate production code, build complete responsive
-              websites with live browser previews, and analyze documents directly
-              in one fast web workspace.
+              websites with live browser previews, and analyze documents in one
+              2026 web workspace—with voice, citations, and team tools coming in
+              2027.
             </p>
 
             {/* Interactive Prompt Launcher */}
@@ -175,18 +177,18 @@ export function HomePage() {
           </div>
           <div>
             <p className="text-2xl font-bold tracking-tight text-zinc-950 tabular-nums dark:text-zinc-50">
-              5 Modes
+              6 Tools (2026)
             </p>
             <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
-              Chat, Website Builder, Code, Files, SEO Copy
+              Chat, Website Builder, Code, Files, SEO Copy, Sitemaps
             </p>
           </div>
           <div>
             <p className="text-2xl font-bold tracking-tight text-zinc-950 tabular-nums dark:text-zinc-50">
-              Clean URLs
+              6 Coming (2027)
             </p>
             <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
-              Semantic HTML, Sitemap, JSON-LD
+              Voice Mode, Multi-Page Export, Citations & Teams
             </p>
           </div>
           <div>
@@ -206,10 +208,10 @@ export function HomePage() {
           <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl space-y-3">
               <p className="text-sm font-medium text-blue-600 dark:text-blue-400">
-                Core Platform Capabilities
+                All 2026 Features · Live Today
               </p>
               <h2 className="text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-zinc-50 text-balance">
-                One Workspace Built for Conversation, Code, and Shipping Websites
+                One 2026 Workspace Built for Conversation, Code, and Shipping Websites
               </h2>
             </div>
             <button
@@ -401,6 +403,64 @@ export function HomePage() {
                 </a>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Coming in 2027 Roadmap Section */}
+      <section className="border-t border-zinc-200 bg-zinc-50 py-20 dark:border-zinc-800 dark:bg-zinc-900/30">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-2xl space-y-3">
+              <p className="text-sm font-medium text-blue-600 dark:text-blue-400">
+                2027 Roadmap · More Coming Soon
+              </p>
+              <h2 className="text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-zinc-50 text-balance">
+                What We Are Shipping Next Across 2027
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate('/features')}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-950 hover:text-blue-600 dark:text-zinc-100 dark:hover:text-blue-400 whitespace-nowrap shrink-0"
+            >
+              <span>View full 2026 &amp; 2027 roadmap</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {ROADMAP_2027.map((item) => (
+              <article
+                key={item.id}
+                className="flex flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900/60"
+              >
+                <div className="space-y-2.5">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+                    <CalendarClock className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                    <span className="tabular-nums text-blue-600 dark:text-blue-400">
+                      {item.quarter}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>Coming in 2027</span>
+                  </div>
+                  <h3 className="text-lg font-bold text-zinc-950 dark:text-zinc-50">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    {item.summary}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => navigate('/contact')}
+                  className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-900 hover:text-blue-600 dark:text-zinc-100 dark:hover:text-blue-400"
+                >
+                  <span>Request early access</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </article>
+            ))}
           </div>
         </div>
       </section>
